@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block navbar %}{% endblock %}
+
+{% block title %}KitchenOS | Venell's{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 40px;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+        <div>
+            <h2 style="margin: 0;">KitchenOS</h2>
+            <p style="color: #666; margin: 0;">Manage your menu inventory.</p>
+        </div>
+        <div style="display: flex; gap: 15px;">
+            <a href="{{ url_for('daily_menu') }}" class="btn-gold" target="_blank" style="width: auto; padding: 12px 25px; background: transparent; border: 1px solid var(--gold-primary); color: var(--gold-primary);">
+                <i class="fas fa-external-link-alt"></i> View Site
+            </a>
+            <button onclick="openModal('add-dish-modal')" class="btn-gold" style="width: auto; padding: 12px 25px;">
+                <i class="fas fa-plus-circle"></i> Add New Dish
+            </button>
+        </div>
+    </div>
+
+    <div class="menu-card" style="padding: 0; overflow: hidden; border: 1px solid #333;">
+        <div style="padding: 20px; background: rgba(255,255,255,0.02); border-bottom: 1px solid #333;">
+            <h3 style="margin: 0; font-size: 1.2rem;">Current Menu Items</h3>
+        </div>
+
+        {% if items|length == 0 %}
+            <div style="text-align: center; padding: 60px; color: #666;">
+                <p>Your inventory is empty.</p>
+            </div>
+        {% else %}
+            <div style="display: flex; flex-direction: column;">
+                {% for item in items %}
+                <div style="padding: 20px; border-bottom: 1px solid #222; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+                    
+                    <div style="display: flex; align-items: center; gap: 20px; flex: 1; min-width: 250px;">
+                        <img src="{{ item.image_url if item.image_url else 'https://placehold.co/100' }}" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover; border: 1px solid #333;">
+                        
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <h4 style="margin: 0; font-size: 1.1rem; color: #fff;">{{ item.name }}</h4>
+                                <span style="font-size: 0.7rem; background: #222; padding: 2px 8px; border-radius: 4px; color: #888; border: 1px solid #333;">{{ item.category }}</span>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-top: 5px; font-size: 0.85rem; color: var(--gold-primary);">
+                                {% if item.variants %}
+                                    {% for v in item.variants %}
+                                        <span>{{ v.name }}: ${{ v.price }}</span>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        {% if item.available_today %}
+                            <a href="{{ url_for('toggle_status', item_id=item.id) }}" class="btn-gold" style="background: #2ecc71; color: white; padding: 8px 15px; width: 80px; text-align: center;">LIVE</a>
+                        {% else %}
+                            <a href="{{ url_for('toggle_status', item_id=item.id) }}" class="btn-gold" style="background: #222; border: 1px solid #444; color: #666; padding: 8px 15px; width: 80px; text-align: center;">HIDDEN</a>
+                        {% endif %}
+                        <a href="{{ url_for('delete_item', item_id=item.id) }}" onclick="return confirm('Delete this dish permanently?')" style="color: #e74c3c; padding: 10px;">
+                            <i class="fas fa-trash-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div id="add-dish-modal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Add New Dish</h3>
+            <button class="modal-close" onclick="closeModal('add-dish-modal')">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <form action="{{ url_for('admin') }}" method="POST" enctype="multipart/form-data">
+                
+                <label style="color: var(--gold-primary); font-size: 0.8rem; font-weight: bold;">CATEGORY</label>
+                <select name="category" required>
+                    <option value="Main">Main Course</option>
+                    <option value="Side">Side Dish</option>
+                    <option value="Drink">Drink / Dessert</option>
+                    <option value="Package">Catering Package</option>
+                </select>
+
+                <label style="color: var(--gold-primary); font-size: 0.8rem; font-weight: bold;">DISH NAME</label>
+                <input type="text" name="name" required placeholder="e.g. Oxtail Stew">
+
+                <label style="color: var(--gold-primary); font-size: 0.8rem; font-weight: bold;">DESCRIPTION</label>
+                <textarea name="description" rows="3" required placeholder="Ingredients, spice level..."></textarea>
+
+                <div style="margin-bottom: 20px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; border: 1px solid #333;">
+                    <label style="color: var(--gold-primary); font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; display: block;">PRICING & SIZES</label>
+                    <div id="variant-container">
+                        <div class="variant-row" style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <input type="text" name="variant_name[]" placeholder="Size (e.g. Regular)" required style="margin-bottom: 0;">
+                            <input type="number" step="0.01" name="variant_price[]" placeholder="Price" required style="margin-bottom: 0;">
+                        </div>
+                    </div>
+                    <button type="button" onclick="addVariant()" style="margin-top: 10px; background: none; border: 1px dashed #666; color: #aaa; width: 100%; padding: 8px; border-radius: 4px; cursor: pointer;">
+                        <i class="fas fa-plus"></i> Add Another Size
+                    </button>
+                </div>
+                
+                <label style="color: var(--gold-primary); font-size: 0.8rem; font-weight: bold;">FOOD PHOTO</label>
+                <input type="file" name="image_file" accept="image/*" style="padding: 10px; background: #222;">
+                
+                <button type="submit" class="btn-gold btn-full" style="margin-top: 20px;">
+                    Save to Inventory
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function addVariant() {
+    const container = document.getElementById('variant-container');
+    const newRow = document.createElement('div');
+    newRow.className = 'variant-row';
+    newRow.style = "display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 10px;";
+    newRow.innerHTML = `
+        <input type="text" name="variant_name[]" placeholder="Size" required style="margin-bottom: 0;">
+        <input type="number" step="0.01" name="variant_price[]" placeholder="Price" required style="margin-bottom: 0;">
+    `;
+    container.appendChild(newRow);
+}
+</script>
+{% endblock %}

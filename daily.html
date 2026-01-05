@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Today's Menu | Venell's{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 40px; padding-bottom: 60px;">
+    
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2>Today's Menu</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Freshly prepared for you.</p>
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+        <button class="filter-btn" onclick="filterMenu('Main', this)">Mains</button>
+        <button class="filter-btn" onclick="filterMenu('Side', this)">Sides</button>
+        <button class="filter-btn" onclick="filterMenu('Drink', this)">Drinks</button>
+    </div>
+
+    {% if menu|length == 0 %}
+        <div style="text-align: center; padding: 60px; border: 1px dashed #333; border-radius: 8px;">
+            <i class="fas fa-utensils" style="font-size: 3rem; color: #333; margin-bottom: 20px;"></i>
+            <h3 style="color: #666;">The kitchen hasn't posted today's menu yet.</h3>
+            <p style="color: #444; margin-top: 10px;">Check back around 11:00 AM for the daily update.</p>
+            <br>
+            <a href="{{ url_for('home') }}" class="btn-gold" style="background: #333; color: #fff; width: auto; display: inline-block; padding: 10px 30px;">Back Home</a>
+        </div>
+    {% else %}
+
+        <div class="menu-grid">
+            {% for item in menu %}
+            <div class="menu-card item-card" data-category="{{ item.category }}">
+                
+                <img src="{{ item.image_url if item.image_url else 'https://placehold.co/600x400/1e1e1e/D4AF37?text=Venells' }}" 
+                     alt="{{ item.name }}" 
+                     class="card-img">
+                
+                <div class="card-content">
+                    <div style="margin-bottom: 10px;">
+                        <h3 style="margin: 0;">{{ item.name }}</h3>
+                        <span style="font-size: 0.7rem; color: var(--gold-primary); border: 1px solid #333; padding: 2px 6px; border-radius: 4px;">{{ item.category }}</span>
+                    </div>
+                    
+                    <p class="card-desc">{{ item.description }}</p>
+                    
+                    <div class="card-actions">
+                        
+                        {% if item.variants %}
+                            <select class="dark-input item-variant-select">
+                                {% for v in item.variants %}
+                                    <option value="{{ v.price }}" data-name="{{ v.name }}">{{ v.name }} - ${{ v.price }}</option>
+                                {% endfor %}
+                            </select>
+                        {% else %}
+                            <input type="hidden" class="item-variant-select" value="{{ item.price }}">
+                            <p class="price">${{ item.price }}</p>
+                        {% endif %}
+                        
+                        <button type="button" class="btn-gold" onclick="addToCart(this)">
+                            Add to Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    {% endif %}
+</div>
+
+<script>
+function filterMenu(category, btn) {
+    // 1. Update Buttons
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // 2. Filter Cards
+    const cards = document.querySelectorAll('.item-card');
+    cards.forEach(card => {
+        const itemCat = card.getAttribute('data-category');
+        if (category === 'all') {
+            card.style.display = ''; // Reset to default CSS
+        } else {
+            // If category matches, show it; otherwise hide it
+            card.style.display = (itemCat === category) ? '' : 'none';
+        }
+    });
+}
+</script>
+{% endblock %}
+
+
+
+

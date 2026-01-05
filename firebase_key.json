@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "venell-cuisine",
+  "private_key_id": "9c367a2af452012a77287767c9e8a7d6bfc97090",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCn02QtMthGk1Lt\nUgQjPrBjupz6RhqsxLsE2xzvKQA9KBSVF3+voqXDnSCsDED0Le37IxheP/mfsECA\nyC+Qz6pMgP5jJPiYFNHmYeie1ES5gf4Vy6OgX5xjUTnBbvJ2wNSkC5dcaKpoLRtD\nX9UkGefxB6HbbyJEW5UiWPWcAF85UOYuJ++jvjyU9cpvwSDB1TO4EQGRZ1e5dCMN\nPjq99uLcFOD8VBXOTk6fU2FI1xopz5dsf5fl5ixgnuCPi8k7i/EcKVxFns8DRjte\n0/7namncWnL93ePMwxzrS7kTyiI3qXM7ZpxorsxNiKGq0XA3dvR+9QxLZ9QBEYUp\ntXnvLJGDAgMBAAECggEAMNnHBKMSskRq9JqVir7SME1fKTijxhuDxq+TFgiMwcB7\ncUSETdcdwjloC7yLYahG5/24t6KOok13ESV0NwZDr34yziAyXm5dBN8GC8mE8ayl\njamXiPSbvIslsSj+2dNach/PoL30sFtE3tEz5QzHZ3ENy6ZnRpeT6woTACRZk4CA\naYDoPwtTK7kYSCF3gdmlo4twKsYe/7lBJ0GL1xJIe3He2gVjmbjO6oIzvcQ3x/v4\nR9qwDX/hQlkKN123PacKFiSOhx78gc2sN6cEuP+Lv0wfhjg9+EfQ2L7iVvzw3fUQ\n9bJDlAfV5hIz7z8K9mbgLQaxszsG7gzodbmDkBmTaQKBgQDfCr5MWv6mM3y1m9fq\ntX8Y2M/g+mO1tAj0ahfQmNHOlGkJkuH/qNEf+KCCQ51yVecfglmRwZv1lW5ld7Iv\nMMEChdXnPBEkpjAmLKNdQ0TtQB34/aFk7yFajWSmzOBChkykJ7DaSiX3A68Ui3Bu\nhH9CGp19MadxeZrcmSNGStwPqwKBgQDAn+wwBEfGHSL0Nwni2UrpwqLOXWZWZZSc\nPEdusVoKBjgIV2ZSktqKeIwEltKBOTI9SVrMSzihfYTlc659WksuLjUsZqwSnDya\nh4QCZ0O7On71vSsDkNBe5kbYp5ygIcsUTHqUpJB/KZL9m1YpJ1MoThgPlNOo+X4S\nmuQjZVWNiQKBgEVA87eHpXv7jqRhIFi7RBx17Y4AkQcxQHqLmptlZ/fJsxeK6OtW\nAqD3tPbdgbynmZz5/0+3mvJVFLMiyEvIypU68yDaUMRdaaPgxlTF91fnSacvMXbC\nnUudjXwRLyzYwGFUBaCx1znshedOKHnYYB8pXm8qBMDCLmiCkCZaRhwDAoGBALym\no5HvT0AHXylhEgybFZRVbE/CB61L9T0CiE8v4Of6aTw6JNtwOhrtruv7rpSiqMJ/\nKi706LS4ksSKBHV+Ti0fUjJ3J8VeQLhzSmV0L1CaHKedqhfm5zxaOT6NAYePMS5j\nLJaRiXcRB4XbcYoCmp3ZxhTUhGt0VfXwvsivwRdJAoGBAIQupaNtb2z7kjcveA4J\nYsfvZ5Crjn26o0+zI+YoSHy2Jp0YvMB5craFPuKONAEMP9Nl4vpJtvKKFfGJJHmH\nmsFdXWMt1BTeeB69unt7SpxNY6x1cEiJPpBShsRTISkLY+2ey327/HOPzWaV0oyE\nG7pVQPDMv83ODkwfOUj4Yqmv\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@venell-cuisine.iam.gserviceaccount.com",
+  "client_id": "102147762656123431174",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40venell-cuisine.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>{% block title %}Venell's Cuisine{% endblock %}</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        /* --- INTERNAL ROBUST STYLES (Overrides to prevent breakage) --- */
+
+        /* 1. Clean Cart Rows (Prevents "Card" styles from leaking here) */
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .cart-item-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-thumb-box {
+            width: 50px;
+            height: 50px;
+            background-color: #333;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 0.8rem;
+            border: 1px solid #444;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .cart-item-variant {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--gold-primary);
+            font-size: 1rem;
+        }
+
+        /* 2. Modern About Section */
+        .brand-footer {
+            background-color: #050505;
+            border-top: 1px solid #222;
+            padding: 60px 20px;
+            margin-top: auto; /* Pushes footer to bottom */
+        }
+
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links i {
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .social-links i:hover { color: #fff; transform: translateY(-3px); }
+
+        /* Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+            .social-links { justify-content: center; }
+            .cart-item-title { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    {% block navbar %}
+    <header>
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="logo-link">
+                <img src="{{ url_for('static', filename='assets/logo.jpg') }}" alt="Venell's Logo" class="logo-img">
+            </a>
+            
+            <nav>
+                <a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('daily_menu') }}"><i class="fas fa-utensils"></i> Menu</a>
+                <a href="{{ url_for('catering') }}"><i class="fas fa-wine-glass"></i> Catering</a>
+                
+                <a href="#" onclick="openModal('cart-modal')" class="cart-trigger">
+                    <i class="fas fa-shopping-bag"></i> <span class="cart-badge">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    {% endblock %}
+
+    <main style="flex: 1;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div class="brand-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Story</h4>
+                <p>
+                    "Started From The Coal Pot" isn't just a slogan—it's our history. 
+                    Venell's Cuisine brings authentic, slow-cooked West African and Caribbean flavors to your table. 
+                    We believe in fresh ingredients, bold spices, and family traditions.
+                </p>
+                <div class="social-links">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <p><a href="{{ url_for('daily_menu') }}">Daily Menu</a></p>
+                <p><a href="{{ url_for('catering') }}">Catering Packages</a></p>
+                <p><a href="#" onclick="openModal('quote-modal')">Request Quote</a></p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <p>Fargo, ND</p>
+                <p>Est. 2024</p>
+                <p style="color: var(--gold-primary); margin-top: 10px;">Open Daily: 11AM - 9PM</p>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: #000; text-align: center; padding: 20px; font-size: 0.8rem; color: #444; border-top: 1px solid #111;">
+        &copy; 2026 Venell's Cuisine Catering. All Rights Reserved.
+    </footer>
+
+
+    <div id="cart-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Your Order</h3>
+                <button class="modal-close" onclick="closeModal('cart-modal')">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div id="cart-contents" style="min-height: 150px;">
+                    <div id="empty-state" style="text-align: center; padding: 40px 20px; color: #666;">
+                        <i class="fas fa-shopping-basket" style="font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                        <p>Your coal pot is empty.</p>
+                        <button onclick="closeModal('cart-modal')" class="btn-gold" style="margin-top: 20px; width: auto; font-size: 0.8rem;">Browse Menu</button>
+                    </div>
+                    </div>
+            </div>
+
+            <div style="padding: 20px; border-top: 1px solid #333; background: #1a1a1a;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <span style="color: #aaa;">Subtotal</span>
+                    <span id="cart-total" style="font-size: 1.2rem; font-weight: bold; color: var(--gold-primary);">$0.00</span>
+                </div>
+                <button class="btn-gold btn-full">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="quote-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Request a Quote</h3>
+                <button class="modal-close" onclick="closeModal('quote-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <input type="email" placeholder="Email Address" required>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <input type="date" required>
+                        <input type="number" placeholder="Est. Guests" min="10">
+                    </div>
+                    <textarea rows="4" placeholder="Tell us about your event type, food preferences, and any allergies..."></textarea>
+                    
+                    <button type="submit" class="btn-gold btn-full">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="toast-container"></div>
+
+
+    <script>
+    // 1. Initialize Cart
+    let cart = JSON.parse(localStorage.getItem('venell_cart')) || [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartUI();
+    });
+
+    // --- CORE FUNCTIONS ---
+
+    // A. Add Item (Group duplicates)
+    function addToCart(btnElement) {
+        const card = btnElement.closest('.menu-card');
+        const title = card.querySelector('h3').innerText;
+        const img = card.querySelector('img').src;
+        
+        // Handle Price/Variant
+        const select = card.querySelector('.item-variant-select');
+        let price = 0;
+        let variantName = "Regular";
+
+        if (select.tagName === 'SELECT') {
+            price = parseFloat(select.value);
+            variantName = select.options[select.selectedIndex].getAttribute('data-name');
+        } else {
+            price = parseFloat(select.value);
+        }
+
+        // Check if item already exists (Same Title + Same Variant)
+        const existingItem = cart.find(item => item.title === title && item.variant === variantName);
+
+        if (existingItem) {
+            existingItem.qty += 1; // Just increase count
+        } else {
+            // Add new item
+            cart.push({
+                id: Date.now(),
+                title: title,
+                variant: variantName,
+                price: price,
+                image: img,
+                qty: 1
+            });
+        }
+
+        saveCart();
+        updateCartUI();
+        showToast(`Added ${title}`);
+    }
+
+    // B. Change Quantity (Plus/Minus)
+    function changeQty(id, change) {
+        const item = cart.find(i => i.id === id);
+        if (!item) return;
+
+        item.qty += change;
+
+        // If qty hits 0, remove it
+        if (item.qty <= 0) {
+            cart = cart.filter(i => i.id !== id);
+        }
+
+        saveCart();
+        updateCartUI();
+    }
+
+    // C. Save
+    function saveCart() {
+        localStorage.setItem('venell_cart', JSON.stringify(cart));
+    }
+
+    // D. Render HTML
+    function updateCartUI() {
+        const container = document.getElementById('cart-contents');
+        const badge = document.querySelector('.cart-badge');
+        const totalEl = document.getElementById('cart-total');
+
+        // Update Badge (Count total items, not just rows)
+        const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+        badge.innerText = totalCount;
+
+        // Calculate Total Price
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        if(totalEl) totalEl.innerText = '$' + total.toFixed(2);
+
+        // Render Items
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 40px 20px; color: #666;">
+                    <i class="fas fa-shopping-basket" style="font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p>Your coal pot is empty.</p>
+                </div>`;
+        } else {
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item-row">
+                    
+                    <div class="cart-item-left">
+                        <div class="cart-thumb-box" style="overflow: hidden;">
+                            <img src="${item.image}" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div>
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-variant">${item.variant} - $${item.price.toFixed(2)}</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 10px; background: #222; padding: 5px 10px; border-radius: 20px; border: 1px solid #333;">
+                        <button onclick="changeQty(${item.id}, -1)" style="background: none; border: none; color: #fff; cursor: pointer; width: 20px;">-</button>
+                        <span style="font-weight: bold; color: var(--gold-primary); width: 20px; text-align: center;">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" style="background: none; border: none; color: #fff; cursor: pointer; width: 20px;">+</button>
+                    </div>
+
+                </div>
+            `).join('');
+        }
+    }
+
+    // --- UTILITIES ---
+    function openModal(id) { document.getElementById(id).classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    
+    window.onclick = function(e) {
+        if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
+    }
+
+    function showToast(msg) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<i class="fas fa-check-circle"></i> ${msg}`;
+        container.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 100);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+</script>
+</body>
+</html>

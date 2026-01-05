@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Catering Services | Venell's{% endblock %}
+
+{% block content %}
+
+<div class="hero" style="padding: 100px 20px; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://placehold.co/1200x500/111/333?text=Event+Catering'); background-size: cover; background-position: center;">
+    <div class="container">
+        <h1>Event Catering</h1>
+        <p>Weddings • Corporate Events • Private Parties</p>
+        
+        <button onclick="openModal('quote-modal')" class="btn-gold" style="margin-top: 30px; width: auto; padding: 15px 40px; font-size: 1.1rem;">
+            Request a Quote
+        </button>
+    </div>
+</div>
+
+<div class="container" style="padding-top: 60px; padding-bottom: 60px;">
+
+    <h2 style="text-align: center; margin-bottom: 40px;">Popular Packages</h2>
+    
+    <div class="menu-grid">
+        
+        <div class="menu-card">
+            <div class="card-content" style="text-align: center;">
+                <h3>The "Coal Pot" Classic</h3>
+                <span class="price">$18 / Head</span>
+                <p class="card-desc" style="margin-top: 15px;">
+                    Choice of 1 Meat<br>
+                    Rice & Peas<br>
+                    Steamed Vegetables<br>
+                    Plantains
+                </p>
+                <button onclick="openModal('quote-modal')" class="btn-gold btn-full">Inquire</button>
+            </div>
+        </div>
+
+        <div class="menu-card" style="border-color: var(--gold-primary);">
+            <div class="card-content" style="text-align: center;">
+                <h3>Gold Feast</h3>
+                <span class="price">$28 / Head</span>
+                <p class="card-desc" style="margin-top: 15px;">
+                    Choice of 2 Meats<br>
+                    Rice & Peas + White Rice<br>
+                    Macaroni Pie<br>
+                    Salad & Plantains
+                </p>
+                <button onclick="openModal('quote-modal')" class="btn-gold btn-full">Inquire</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div class="card-content" style="text-align: center;">
+                <h3>Platinum Service</h3>
+                <span class="price">Custom Quote</span>
+                <p class="card-desc" style="margin-top: 15px;">
+                    Full service buffet setup.<br>
+                    Unlimited menu choices.<br>
+                    Servers included.<br>
+                    Drinks & Desserts.
+                </p>
+                <button onclick="openModal('quote-modal')" class="btn-gold btn-full">Inquire</button>
+            </div>
+        </div>
+
+    </div>
+
+    </div>
+{% endblock %}

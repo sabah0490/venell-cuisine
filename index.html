@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Venell's Cuisine{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 80px 20px; text-align: center; background: radial-gradient(circle at center, #222 0%, #000 100%); min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
+    
+    <div class="container">
+        <h1 style="font-size: 3.5rem; margin-bottom: 10px;">Venell's Cuisine</h1>
+        <div style="height: 3px; width: 80px; background: var(--gold-primary); margin: 0 auto 30px auto;"></div>
+        <p style="font-size: 1.2rem; color: #aaa; letter-spacing: 1px; margin-bottom: 60px;">AUTHENTIC FLAVORS. STARTED FROM THE COAL POT.</p>
+
+        <div class="choice-grid" style="gap: 30px;">
+            
+            <a href="{{ url_for('daily_menu') }}" class="choice-card-link">
+                <div class="choice-card" style="position: relative; height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; text-align: center; border: 1px solid #333; border-radius: 12px; overflow: hidden; group;">
+                    
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://placehold.co/600x800/222/333?text=Daily+Food'); background-size: cover; background-position: center; transition: transform 0.5s;" class="bg-img"></div>
+                    
+                    <div style="position: relative; z-index: 2;">
+                        <div style="width: 80px; height: 80px; background: rgba(212, 175, 55, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; border: 1px solid var(--gold-primary);">
+                            <i class="fas fa-fire-alt" style="font-size: 2rem; color: var(--gold-primary);"></i>
+                        </div>
+                        
+                        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 15px;">Lunch & Dinner</h2>
+                        <p style="color: #ccc; margin-bottom: 25px; line-height: 1.6;">
+                            Hungry right now? Skip the wait. Order hot, fresh meals from our daily kitchen.
+                        </p>
+                        
+                        <span class="btn-gold" style="padding: 10px 30px; font-size: 0.9rem;">Order Now</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="{{ url_for('catering') }}" class="choice-card-link">
+                <div class="choice-card" style="position: relative; height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; text-align: center; border: 1px solid #333; border-radius: 12px; overflow: hidden;">
+                    
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://placehold.co/600x800/333/444?text=Buffet+Setup'); background-size: cover; background-position: center; transition: transform 0.5s;" class="bg-img"></div>
+                    
+                    <div style="position: relative; z-index: 2;">
+                        <div style="width: 80px; height: 80px; background: rgba(212, 175, 55, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; border: 1px solid var(--gold-primary);">
+                            <i class="fas fa-glass-cheers" style="font-size: 2rem; color: var(--gold-primary);"></i>
+                        </div>
+                        
+                        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 15px;">Catering & Events</h2>
+                        <p style="color: #ccc; margin-bottom: 25px; line-height: 1.6;">
+                            Planning a wedding or party? Let us handle the food with our premium buffet packages.
+                        </p>
+                        
+                        <span class="btn-gold" style="padding: 10px 30px; font-size: 0.9rem;">Plan Event</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .choice-card-link:hover .bg-img {
+        transform: scale(1.1);
+    }
+    .choice-card-link:hover .choice-card {
+        border-color: var(--gold-primary);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+</style>
+{% endblock %}
